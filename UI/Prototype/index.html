@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RetroDex — Software Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="device" aria-label="RetroDex prototype">
+    <header class="topbar"><span class="brand">RETRO<span>DEX</span></span><span class="status">OFFLINE · PROTOTYPE</span></header>
+    <section id="screen" class="screen">
+      <section id="home" class="view active">
+        <div class="hero"><p class="eyebrow">YOUR DIGITAL COLLECTION</p><h1>Welcome to<br><span>RetroDex</span></h1><p>Collect. Browse. Enjoy offline.</p></div>
+        <div class="menu">
+          <button data-view="collection" class="tile"><span class="tile-icon">▤</span><strong>Collection</strong><small>Browse your cards</small></button>
+          <button data-view="videos" class="tile"><span class="tile-icon">▶</span><strong>Videos</strong><small>Local media</small></button>
+          <button data-view="storage" class="tile"><span class="tile-icon">▣</span><strong>Storage</strong><small>Device files</small></button>
+          <button data-view="trade" class="tile"><span class="tile-icon">⇄</span><strong>Trading</strong><small>Future feature</small></button>
+        </div>
+      </section>
+      <section id="collection" class="view"><button class="back" data-view="home">← Home</button><h2>Collection</h2><p class="muted">Select a card to open the viewer.</p><div id="card-list" class="card-list"></div></section>
+      <section id="viewer" class="view"><button class="back" data-view="collection">← Collection</button><div id="card-display" class="card-display"><div class="art-placeholder">CARD ART<br><small>I will add soon</small></div><div class="card-meta"><h2 id="card-name">Card</h2><p id="card-desc"></p><p id="card-index" class="muted"></p></div></div><div id="controls" class="controls"><button id="prev">Previous</button><button id="next">Next</button><button id="hide">Hide</button></div><p class="gesture-note">Double-tap left side: next · Double-tap right side: previous · Swipe down: controls</p></section>
+      <section id="videos" class="view"><button class="back" data-view="home">← Home</button><h2>Local Videos</h2><p class="muted">Offline video files will be added to the device storage.</p><div class="placeholder-panel">Video files and preview<br><strong>I will add soon</strong></div><p>Playback controls and media compatibility will be tested on the actual board.</p></section>
+      <section id="storage" class="view"><button class="back" data-view="home">← Home</button><h2>Storage</h2><div class="placeholder-panel">Storage information and file management<br><strong>I will add soon</strong></div></section>
+      <section id="trade" class="view"><button class="back" data-view="home">← Home</button><h2>Card Trading</h2><div class="placeholder-panel">Bluetooth card exchange is a planned feature.<br><strong>I will add soon</strong></div></section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
