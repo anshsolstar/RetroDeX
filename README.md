@@ -148,14 +148,7 @@ The bill of materials and initial user interaction flow have been prepared. Hard
 
 In the upcoming days in the between of making the hardware in my hands, I will make Wireless card trading between RetroDex devices using Bluetooth Low Energy (BLE) and Additional card management features and then Further interface improvements and functionality.
 
-## 10. Project Documentation
-
-- [Bill of Materials](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md)
-- User Interaction Flow
-- Hardware Architecture
-- Software Interface Design
-
-## 11. Mechanical Assembly & Fastening
+## 10. Mechanical Assembly & Fastening
 
 The enclosure CAD design currently represents the proposed housing and component layout. The M2.5 screws and nuts listed in the BOM are intended to be used for securing the enclosure during assembly.
 
