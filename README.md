@@ -15,66 +15,62 @@ The project is being designed around the Waveshare ESP32-S3-Touch-LCD-4.3 develo
 
 ## 2. Project Objectives
 
-- Create a fun PokemonDex style card digital viewer.
-- The device is fully offline without any internet connection and runs fully offline. So, no distraction in this, no scrolls, just an actual play! 
-- Allow users to browse and navigate through their card collection.
-- Support local video playback without requiring an internet connection.
-- Explore wireless card trading between devices in future development.
+This is a fun, PokemonDex style card digital viewer and The device is fully offline without any internet connection and runs fully offline. So, no distraction in this, no scrolls, just an actual fun & play! also this Allow users to browse and navigate through their card collection and Support local video playback without requiring an internet connection and can do wireless card trading between devices in future development.
 
 ## 3. Planned Features
 
 ### 1. Digital Card Viewer
-- Display digital cards in full-screen mode.
-- Browse one card at a time.
-- Double-tap the left side of the screen to move to the next card.
-- Double-tap the right side of the screen to move to the previous card.
-- Swipe down to reveal the Previous and Next control bar.
-- Swipe up or tap outside the control bar to hide it.
-- Use the Previous and Next controls to navigate between cards.
+1. Display digital cards in full-screen mode.
+2. Browse one card at a time.
+3. Double-tap the left side of the screen to move to the next card.
+4. Double-tap the right side of the screen to move to the previous card.
+5. Swipe down to reveal the Previous and Next control bar.
+6. Swipe up or tap outside the control bar to hide it.
+7. Use the Previous and Next controls to navigate between cards.
 
 ### 2. Local Video Player
-- Store 3–4 video files locally on a microSD card.
-- Play videos without requiring an internet connection.
-- Provide touchscreen playback controls:
-  - Play / Pause
-  - Video progress bar and seeking
-  - Volume control (if audio hardware is included)
-- Stop playback when a video reaches the end.
+1. Store 3–4 video files locally on a microSD card.
+2. Play videos without requiring an internet connection.
+3. Provide touchscreen playback controls:
+4. Play / Pause
+5. Video progress bar and seeking
+6. Volume control (if audio hardware is included)
+7. Stop playback when a video reaches the end.
 
 ### 3. Touchscreen Interface
-- Provide a touchscreen-based interface for navigating RetroDex.
-- Keep the card viewer and video player as separate sections.
-- Make navigation simple and easy to use.
-- Design the interface for the display's 800 × 480 resolution.
+1. Provide a touchscreen-based interface for navigating RetroDex.
+2. Keep the card viewer and video player as separate sections.
+3. Make navigation simple and easy to use.
+4. Design the interface for the display's 800 × 480 resolution.
 
 ## Future Features
 
 ### 1. Bluetooth Card Trading
-- Explore Bluetooth Low Energy (BLE) communication between two RetroDex devices.
-- Allow users to exchange digital cards between devices.
+1. Explore Bluetooth Low Energy (BLE) communication between two RetroDex devices.
+2. Allow users to exchange digital cards between devices.
 
 ### 2. Improved Card Management
-- Add more card collections and categories.
-- Explore options for organizing and managing cards.
+1. Add more card collections and categories.
+2. Explore options for organizing and managing cards.
 
 ### 3. Interface Improvements
-- Improve animations and transitions.
-- Add more visual customization options.
-- Refine the overall user experience.
+1. Improve animations and transitions.
+2. Add more visual customization options.
+3. Refine the overall user experience.
 
 ### 4. Additional Entertainment Features
-- Explore more offline entertainment features.
-- Consider additional media options based on hardware capabilities.
+1. Explore more offline entertainment features.
+2. Consider additional media options based on hardware capabilities.
 
 ## 4. Hardware Components
 
 The proposed V1 hardware is based on:
 
-- Waveshare ESP32-S3-Touch-LCD-4.3 development board.
-- 4.3-inch 800 × 480 touchscreen.
-- 3.7V LiPo battery.
-- microSD card for local storage.
-- Custom 3D-printed enclosure.
+1. Waveshare ESP32-S3-Touch-LCD-4.3 development board.
+2. 4.3-inch 800 × 480 touchscreen.
+3. 3.7V LiPo battery.
+4. microSD card for local storage.
+5. Custom 3D-printed enclosure.
 
 See [BOM.md](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md) for the component list, quantities, estimated prices and supplier references.
 
@@ -149,9 +145,7 @@ The bill of materials and initial user interaction flow have been prepared. Hard
 
 ## 9. Future Improvements
 
-- Wireless card trading between RetroDex devices using Bluetooth Low Energy (BLE).
-- Additional card management features.
-- Further interface improvements and functionality.
+In the upcoming days in the between of making the hardware in my hands, I will make Wireless card trading between RetroDex devices using Bluetooth Low Energy (BLE) and Additional card management features and then Further interface improvements and functionality.
 
 ## 10. Project Documentation
 
