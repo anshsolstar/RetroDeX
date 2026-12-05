@@ -156,7 +156,7 @@ The bill of materials and initial user interaction flow have been prepared. Hard
 ## 10. Project Documentation
 
 - [Bill of Materials](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md)
-- [User Interaction Flow](#5.-User-Interaction-Flow)
+- [User Interaction Flow](##5.-User-Interaction-Flow)
 - Hardware Architecture
 - Software Interface Design
 
