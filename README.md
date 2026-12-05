@@ -6,18 +6,23 @@
 > Device Target: 2 handheld units  
 > Development Status: Design and Planning
 
-## 1. Project Overview
+## 1. Project Overview (AKA what my project is)
 
 RetroDex is a handheld digital card viewer designed to bring a retro-inspired experience to digital collectible cards.
 The device uses a touchscreen interface to display digital cards, browse a card collection and navigate between cards using touch gestures.
 RetroDex also includes a separate local video player for viewing videos stored on a microSD card.
 The project is being designed around the Waveshare ESP32-S3-Touch-LCD-4.3 development board.
 
-## 2. Project Objectives
+## 2. Why I wanted to build it
+
+I want to build retrodex because i love playing pokemon cards since i was 7 year old and the problem i faces everytime was carrying those all cards to my cousin's home and I'd always end up losing or leaving my cards there. so i am making this project to secure your cards by storing them in a memory SDcard and play peacefully without any worries of losing your cards or leaving your cards somewhere and you can also trade cards like the traditional physical card game.
+
+
+## 3. Project Objectives
 
 This is a fun, PokemonDex style card digital viewer and The device is fully offline without any internet connection and runs fully offline. So, no distraction in this, no scrolls, just an actual fun & play! also this Allow users to browse and navigate through their card collection and Support local video playback without requiring an internet connection and can do wireless card trading between devices in future development.
 
-## 3. Planned Features
+## 4. Planned Features
 
 ### 1. Digital Card Viewer
 1. Display digital cards in full-screen mode.
@@ -62,7 +67,7 @@ This is a fun, PokemonDex style card digital viewer and The device is fully offl
 1. Explore more offline entertainment features.
 2. Consider additional media options based on hardware capabilities.
 
-## 4. Hardware Components
+## 5. Hardware Components
 
 The proposed V1 hardware is based on:
 
@@ -75,7 +80,7 @@ The proposed V1 hardware is based on:
 See [BOM.md](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md) for the component list, quantities, estimated prices and supplier references with notes. 
 See the same BOM in [BOM.csv](https://github.com/anshsolstar/RetroDeX/blob/main/BOM.csv) for the component list, quantities, estimated prices, supplier references and grand total.
 
-## 5. User Interaction Flow
+## 6. User Interaction Flow
 
 ```mermaid
 flowchart TD
@@ -119,7 +124,7 @@ flowchart TD
     K -->|Back to Collection| B
 ```
 
-## 6. Hardware Architecture
+## 7. Hardware Architecture
 
 <img width="812" height="502" alt="Untitled Diagram drawio (1)" src="https://github.com/user-attachments/assets/4719ea1d-6294-4ce9-a8e6-7715a6566ebc" />
 
@@ -134,21 +139,21 @@ flowchart TD
     C --> H[Stored Card Images & Videos]
 ```
 
-## 7. Software Interface Design
+## 8. Software Interface Design
 
 <img width="2048" height="1608" alt="download" src="https://github.com/user-attachments/assets/b411791b-96ef-4626-900a-ee87eed03626" />
 
-## 8. Development Status
+## 9. Development Status
 
 RetroDex is currently in the design and planning stage.
 
 The bill of materials and initial user interaction flow have been prepared. Hardware assembly, software implementation and physical testing are yet to be completed.
 
-## 9. Future Improvements
+## 10. Future Improvements
 
 In the upcoming days in the between of making the hardware in my hands, I will make Wireless card trading between RetroDex devices using Bluetooth Low Energy (BLE) and Additional card management features and then Further interface improvements and functionality.
 
-## 10. Mechanical Assembly & Fastening
+## 11. Mechanical Assembly & Fastening
 
 The enclosure CAD design currently represents the proposed housing and component layout. The M2.5 screws and nuts listed in the BOM are intended to be used for securing the enclosure during assembly.
 
