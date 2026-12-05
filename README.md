@@ -72,7 +72,8 @@ The proposed V1 hardware is based on:
 4. microSD card for local storage.
 5. Custom 3D-printed enclosure.
 
-See [BOM.md](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md) for the component list, quantities, estimated prices and supplier references.
+See [BOM.md](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md) for the component list, quantities, estimated prices and supplier references with notes. 
+See the same BOM in [BOM.csv](https://github.com/anshsolstar/RetroDeX/blob/main/BOM.csv) for the component list, quantities, estimated prices, supplier references and grand total.
 
 ## 5. User Interaction Flow
 
