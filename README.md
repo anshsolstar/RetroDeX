@@ -170,3 +170,7 @@ The enclosure CAD design currently represents the proposed housing and component
 However, the screw mounting points and nut-retention mechanism are still under development and have not yet been finalized or tested. The initial prototype will be used to test component fitment and enclosure assembly, after which the fastening mechanism will be refined.
 
 The current CAD design and BOM therefore represent the proposed design, rather than a fully validated mechanical assembly.
+
+## 13. PCB Design
+
+like RetroDex does not use a custom-designed PCB The project uses a commercially available Waveshare ESP32-S3-Touch-LCD-4.3 development board. Since the PCB is manufacturer designed and I did not create or modify its PCB layout, custom PCB source files are not part of this project.
