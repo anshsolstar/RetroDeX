@@ -141,7 +141,7 @@ flowchart TD
 
 ## 8. Software Interface Design
 
-<img width="2048" height="1608" alt="download" src="https://github.com/user-attachments/assets/b411791b-96ef-4626-900a-ee87eed03626" />
+<img width="2048" height="1608" alt="UI interface of Retrodex" src="https://github.com/user-attachments/assets/92f8fad8-3f98-4b09-bfe7-573c86e2d1d6" />
 
 ## 9. Development Status
 
@@ -161,7 +161,8 @@ In the upcoming days in the between of making the hardware in my hands, I will m
 4. waveshare board link- [VIEW](https://cad.onshape.com/documents/157d3e47d567223486efaf45/w/a8c5de9328f3039887dcf3d5/e/ade94a89074d345da01b0b75?renderMode=0&uiState=6b14273a18ca37e548b7db7b)
 5. button link- [VIEW](https://cad.onshape.com/documents/157d3e47d567223486efaf45/w/a8c5de9328f3039887dcf3d5/e/17208b7180bcdab762e979a4?renderMode=0&uiState=6b1428d618ca37e548b7f0b6)
 
-also in [VIEW CAD links](https://github.com/anshsolstar/RetroDeX/blob/main/CAD/SourceCADlink.md)
+see this also in [VIEW CAD links](https://github.com/anshsolstar/RetroDeX/blob/main/CAD/SourceCADlink.md) 
+and see the screenshots of CAD here: [VIEW CAD screenshots](https://github.com/anshsolstar/RetroDeX/blob/main/CAD/CAD%20model%20screenshots.md)
 
 ## 12. Mechanical Assembly & Fastening
 
