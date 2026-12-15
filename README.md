@@ -17,12 +17,14 @@ The project is being designed around the Waveshare ESP32-S3-Touch-LCD-4.3 develo
 
 I want to build retrodex because i love playing pokemon cards since i was 7 year old and the problem i faces everytime was carrying those all cards to my cousin's home and I'd always end up losing or leaving my cards there. so i am making this project to secure your cards by storing them in a memory SDcard and play peacefully without any worries of losing your cards or leaving your cards somewhere and you can also trade cards like the traditional physical card game.
 
+## 3. Is it open source? 
+Yea!!! of course, it is open source. Anyone can customize this project. The CAD, the inner functions, the PCB and all stuff (but you have to make your own PCB because I am using a pre-manufactured) and plus I'm making this project with the help of a community called [Hack Club](https://hackclub.com/programs) you can join too and get your project funded if it's an awesome project. And I'll update the Hack Club link from time to time here for you guys to join some cool and new events going around. I'll choose some cool events and programs, and I'll paste the link in that Blue Hack Club link. 
 
-## 3. Project Objectives
+## 4. Project Objectives
 
 This is a fun, PokemonDex style card digital viewer and The device is fully offline without any internet connection and runs fully offline. So, no distraction in this, no scrolls, just an actual fun & play! also this Allow users to browse and navigate through their card collection and Support local video playback without requiring an internet connection and can do wireless card trading between devices in future development.
 
-## 4. Planned Features
+## 5. Planned Features
 
 ### 1. Digital Card Viewer
 1. Display digital cards in full-screen mode.
@@ -67,7 +69,7 @@ This is a fun, PokemonDex style card digital viewer and The device is fully offl
 1. Explore more offline entertainment features.
 2. Consider additional media options based on hardware capabilities.
 
-## 5. Hardware Components
+## 6. Hardware Components
 
 The proposed V1 hardware is based on:
 
@@ -80,7 +82,7 @@ The proposed V1 hardware is based on:
 See [BOM.md](https://github.com/anshsolstar/RetroDeX/blob/main/bom.md) for the component list, quantities, estimated prices and supplier references with notes. 
 See the same BOM in [BOM.csv](https://github.com/anshsolstar/RetroDeX/blob/main/BOM.csv) for the component list, quantities, estimated prices, supplier references and grand total.
 
-## 6. User Interaction Flow
+## 7. User Interaction Flow
 
 ```mermaid
 flowchart TD
@@ -124,7 +126,7 @@ flowchart TD
     K -->|Back to Collection| B
 ```
 
-## 7. Hardware Architecture
+## 8. Hardware Architecture
 
 <img width="812" height="502" alt="Untitled Diagram drawio (1)" src="https://github.com/user-attachments/assets/4719ea1d-6294-4ce9-a8e6-7715a6566ebc" />
 
@@ -139,21 +141,21 @@ flowchart TD
     C --> H[Stored Card Images & Videos]
 ```
 
-## 8. Software Interface Design
+## 9. Software Interface Design
 
 <img width="2048" height="1608" alt="UI interface of Retrodex" src="https://github.com/user-attachments/assets/92f8fad8-3f98-4b09-bfe7-573c86e2d1d6" />
 
-## 9. Development Status
+## 10. Development Status
 
 RetroDex is currently in the design and planning stage.
 
 The bill of materials and initial user interaction flow have been prepared. Hardware assembly, software implementation and physical testing are yet to be completed.
 
-## 10. Future Improvements
+## 11. Future Improvements
 
 In the upcoming days in the between of making the hardware in my hands, I will make Wireless card trading between RetroDex devices using Bluetooth Low Energy (BLE) and Additional card management features and then Further interface improvements and functionality.
 
-## 11. CAD source links
+## 12. CAD source links
 
 1. full CAD link- [VIEW](https://cad.onshape.com/documents/157d3e47d567223486efaf45/w/a8c5de9328f3039887dcf3d5/e/c5f6de800c48467c52169798?renderMode=0&uiState=6b14261218ca37e548b7d787)
 2. top case link- [VIEW](https://cad.onshape.com/documents/157d3e47d567223486efaf45/w/a8c5de9328f3039887dcf3d5/e/d53945fe8b7b27716ea2c888?renderMode=0&uiState=6b14267b18ca37e548b7d89b)
@@ -164,7 +166,7 @@ In the upcoming days in the between of making the hardware in my hands, I will m
 see this also in [VIEW CAD links](https://github.com/anshsolstar/RetroDeX/blob/main/CAD/SourceCADlink.md) 
 and see the screenshots of CAD here: [VIEW CAD screenshots](https://github.com/anshsolstar/RetroDeX/blob/main/CAD/CAD%20model%20screenshots.md)
 
-## 12. Mechanical Assembly & Fastening
+## 13. Mechanical Assembly & Fastening
 
 The enclosure CAD design currently represents the proposed housing and component layout. The M2.5 screws and nuts listed in the BOM are intended to be used for securing the enclosure during assembly.
 
@@ -172,6 +174,6 @@ However, the screw mounting points and nut-retention mechanism are still under d
 
 The current CAD design and BOM therefore represent the proposed design, rather than a fully validated mechanical assembly.
 
-## 13. PCB Design
+## 14. PCB Design
 
 like RetroDex does not use a custom-designed PCB The project uses a commercially available Waveshare ESP32-S3-Touch-LCD-4.3 development board. Since the PCB is manufacturer designed and I did not create or modify its PCB layout, custom PCB source files are not part of this project.
