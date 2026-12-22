@@ -1,4 +1,4 @@
-# Visual Studio local files
+
 .vs/
 **/.vs/
 *.suo
@@ -9,14 +9,14 @@
 *.opensdf
 UpgradeLog*.htm
 
-# Simulator build output
+
 Simulator/Output/
 Simulator/**/Debug/
 Simulator/**/x64/
 Simulator/**/x86/
 Simulator/**/ipch/
 
-# Generated binaries
+
 *.exe
 *.dll
 *.pdb
@@ -26,11 +26,11 @@ Simulator/**/ipch/
 *.idb
 *.tlog
 
-# Local backup files
+
 *_backup.*
 *_pre_menu.ino
 
-# Operating system files
+
 .DS_Store
 Thumbs.db
 desktop.ini
