@@ -1,9 +1,3 @@
-/*
- * SPDX-FileCopyrightText: 2024-2025 Espressif Systems (Shanghai) CO LTD
- *
- * SPDX-License-Identifier: CC0-1.0
- */
-
 #include "esp_timer.h"
 #undef ESP_UTILS_LOG_TAG
 #define ESP_UTILS_LOG_TAG "LvPort"
@@ -15,7 +9,7 @@ using namespace esp_panel::drivers;
 #define LVGL_PORT_ENABLE_ROTATION_OPTIMIZED     (1)
 #define LVGL_PORT_BUFFER_NUM_MAX                (2)
 
-static SemaphoreHandle_t lvgl_mux = nullptr;                  // LVGL mutex
+static SemaphoreHandle_t lvgl_mux = nullptr;                  
 static TaskHandle_t lvgl_task_handle = nullptr;
 static esp_timer_handle_t lvgl_tick_timer = NULL;
 static void *lvgl_buf[LVGL_PORT_BUFFER_NUM_MAX] = {};
@@ -75,12 +69,7 @@ static inline void copy_pixel_24bpp(uint8_t *to, const uint8_t *from)
         } \
     }
 
-/**
- * @brief Optimized transpose function for RGB565 format.
- *
- * @note  ESP32-P4 1024x600 full-screen: 738ms -> 34ms
- * @note  ESP32-S3 480x480  full-screen: 380ms -> 37ms
- */
+
 #define ROTATE_90_OPTIMIZED_16BPP(block_w, block_h) \
     { \
         for (int i = 0; i < h; i += block_h) { \
@@ -173,7 +162,7 @@ IRAM_ATTR static inline void rotate_copy_pixel(
     uint16_t *from_next = NULL;
 #endif
 
-    // uint32_t time = esp_log_timestamp();
+    
     switch (rotate) {
     case 90:
 #if (LV_COLOR_DEPTH == 16) && LVGL_PORT_ENABLE_ROTATION_OPTIMIZED
@@ -196,9 +185,9 @@ IRAM_ATTR static inline void rotate_copy_pixel(
     default:
         break;
     }
-    // ESP_LOGI(TAG, "rotate: end, time used:%d", (int)(esp_log_timestamp() - time));
+    
 }
-#endif /* LVGL_PORT_ROTATION_DEGREE */
+#endif 
 
 #if LVGL_PORT_AVOID_TEAR
 #if LVGL_PORT_DIRECT_MODE
@@ -232,11 +221,10 @@ typedef enum {
     FLUSH_PROBE_FULL_COPY,
 } lv_port_flush_probe_t;
 
-/**
- * @brief Probe dirty area to copy
- *
- * @note This function is used to avoid tearing effect, and only work with LVGL direct-mode.
- */
+
+
+
+
 static lv_port_flush_probe_t flush_copy_probe(lv_disp_drv_t *drv)
 {
     static lv_port_flush_status_t prev_status = FLUSH_STATUS_PART;
@@ -253,7 +241,7 @@ static lv_port_flush_probe_t flush_copy_probe(lv_disp_drv_t *drv)
             break;
         }
     }
-    /* Check if the current full screen refreshes */
+    
     cur_status = ((flush_ver == drv->ver_res) && (flush_hor == drv->hor_res)) ? (FLUSH_STATUS_FULL) : (FLUSH_STATUS_PART);
 
     if (prev_status == FLUSH_STATUS_FULL) {
@@ -275,11 +263,10 @@ static inline void *flush_get_next_buf(LCD *lcd)
     return get_next_frame_buffer(lcd);
 }
 
-/**
- * @brief Copy dirty area
- *
- * @note This function is used to avoid tearing effect, and only work with LVGL direct-mode.
- */
+
+
+
+
 static void flush_dirty_copy(void *dst, void *src, lv_port_dirty_area_t *dirty_area)
 {
     lv_coord_t x_start, x_end, y_start, y_end;
@@ -310,60 +297,60 @@ static void flush_callback(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t
     lv_port_flush_probe_t probe_result = FLUSH_PROBE_PART_COPY;
     lv_disp_t *disp = lv_disp_get_default();
 
-    /* Action after last area refresh */
+    
     if (lv_disp_flush_is_last(drv)) {
-        /* Check if the `full_refresh` flag has been triggered */
+        
         if (drv->full_refresh) {
-            /* Reset flag */
+            
             drv->full_refresh = 0;
 
-            // Rotate and copy data from the whole screen LVGL's buffer to the next frame buffer
+           
             next_fb = flush_get_next_buf(lcd);
             rotate_copy_pixel(
                 (uint8_t *)color_map, (uint8_t *)next_fb, offsetx1, offsety1, offsetx2, offsety2,
                 LV_HOR_RES, LV_VER_RES, LVGL_PORT_ROTATION_DEGREE
             );
 
-            /* Switch the current LCD frame buffer to `next_fb` */
+            
             lcd->switchFrameBufferTo(next_fb);
 
-            /* Waiting for the current frame buffer to complete transmission */
+           
             ulTaskNotifyValueClear(NULL, ULONG_MAX);
             ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
-            /* Synchronously update the dirty area for another frame buffer */
+            
             flush_dirty_copy(flush_get_next_buf(lcd), color_map, &dirty_area);
             flush_get_next_buf(lcd);
         } else {
-            /* Probe the copy method for the current dirty area */
+            
             probe_result = flush_copy_probe(drv);
 
             if (probe_result == FLUSH_PROBE_FULL_COPY) {
-                /* Save current dirty area for next frame buffer */
+                
                 flush_dirty_save(&dirty_area);
 
-                /* Set LVGL full-refresh flag and set flush ready in advance */
+                
                 drv->full_refresh = 1;
                 disp->rendering_in_progress = false;
                 lv_disp_flush_ready(drv);
 
-                /* Force to refresh whole screen, and will invoke `flush_callback` recursively */
+                
                 lv_refr_now(_lv_refr_get_disp_refreshing());
             } else {
-                /* Update current dirty area for next frame buffer */
+               
                 next_fb = flush_get_next_buf(lcd);
                 flush_dirty_save(&dirty_area);
                 flush_dirty_copy(next_fb, color_map, &dirty_area);
 
-                /* Switch the current LCD frame buffer to `next_fb` */
+                
                 lcd->switchFrameBufferTo(next_fb);
 
-                /* Waiting for the current frame buffer to complete transmission */
+               
                 ulTaskNotifyValueClear(NULL, ULONG_MAX);
                 ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
                 if (probe_result == FLUSH_PROBE_PART_COPY) {
-                    /* Synchronously update the dirty area for another frame buffer */
+                   
                     flush_dirty_save(&dirty_area);
                     flush_dirty_copy(flush_get_next_buf(lcd), color_map, &dirty_area);
                     flush_get_next_buf(lcd);
@@ -381,19 +368,19 @@ static void flush_callback(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t
 {
     LCD *lcd = (LCD *)drv->user_data;
 
-    /* Action after last area refresh */
+   
     if (lv_disp_flush_is_last(drv)) {
-        /* Switch the current LCD frame buffer to `color_map` */
+        
         lcd->switchFrameBufferTo(color_map);
 
-        /* Waiting for the last frame buffer to complete transmission */
+       
         ulTaskNotifyValueClear(NULL, ULONG_MAX);
         ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
     }
 
     lv_disp_flush_ready(drv);
 }
-#endif /* LVGL_PORT_ROTATION_DEGREE */
+#endif 
 
 #elif LVGL_PORT_FULL_REFRESH && LVGL_PORT_DISP_BUFFER_NUM == 2
 
@@ -401,10 +388,10 @@ static void flush_callback(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t
 {
     LCD *lcd = (LCD *)drv->user_data;
 
-    /* Switch the current LCD frame buffer to `color_map` */
+  
     lcd->switchFrameBufferTo(color_map);
 
-    /* Waiting for the last frame buffer to complete transmission */
+    
     ulTaskNotifyValueClear(NULL, ULONG_MAX);
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
 
@@ -430,20 +417,20 @@ void flush_callback(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t *color
     const int offsety2 = area->y2;
     void *next_fb = get_next_frame_buffer(lcd);
 
-    /* Rotate and copy dirty area from the current LVGL's buffer to the next LCD frame buffer */
+    
     rotate_copy_pixel(
         (uint8_t *)color_map, (uint8_t *)next_fb, offsetx1, offsety1, offsetx2, offsety2, LV_HOR_RES,
         LV_VER_RES, LVGL_PORT_ROTATION_DEGREE
     );
 
-    /* Switch the current LCD frame buffer to `next_fb` */
+    
     lcd->switchFrameBufferTo(next_fb);
 #else
     drv->draw_buf->buf1 = color_map;
     drv->draw_buf->buf2 = lvgl_port_flush_next_buf;
     lvgl_port_flush_next_buf = color_map;
 
-    /* Switch the current LCD frame buffer to `color_map` */
+    
     lcd->switchFrameBufferTo(color_map);
 
     lvgl_port_lcd_next_buf = color_map;
@@ -463,7 +450,7 @@ IRAM_ATTR bool onLcdVsyncCallback(void *user_data)
     }
 #else
     TaskHandle_t task_handle = (TaskHandle_t)user_data;
-    // Notify that the current LCD frame buffer has been transmitted
+    
     xTaskNotifyFromISR(task_handle, ULONG_MAX, eNoAction, &need_yield);
 #endif
     return (need_yield == pdTRUE);
@@ -480,7 +467,7 @@ void flush_callback(lv_disp_drv_t *drv, const lv_area_t *area, lv_color_t *color
     const int offsety2 = area->y2;
 
     lcd->drawBitmap(offsetx1, offsety1, offsetx2 - offsetx1 + 1, offsety2 - offsety1 + 1, (const uint8_t *)color_map);
-    // For RGB LCD, directly notify LVGL that the buffer is ready
+    
     if (lcd->getBus()->getBasicAttributes().type == ESP_PANEL_BUS_TYPE_RGB) {
         lv_disp_flush_ready(drv);
     }
@@ -528,7 +515,7 @@ static void update_callback(lv_disp_drv_t *drv)
 #endif
 }
 
-#endif /* LVGL_PORT_AVOID_TEAR */
+#endif 
 
 void rounder_callback(lv_disp_drv_t *drv, lv_area_t *area)
 {
@@ -537,16 +524,16 @@ void rounder_callback(lv_disp_drv_t *drv, lv_area_t *area)
     uint8_t y_align = lcd->getBasicAttributes().basic_bus_spec.y_coord_align;
 
     if (x_align > 1) {
-        // round the start of coordinate down to the nearest aligned value
+        
         area->x1 &= ~(x_align - 1);
-        // round the end of coordinate up to the nearest aligned value
+        
         area->x2 = (area->x2 & ~(x_align - 1)) + x_align - 1;
     }
 
     if (y_align > 1) {
-        // round the start of coordinate down to the nearest aligned value
+        
         area->y1 &= ~(y_align - 1);
-        // round the end of coordinate up to the nearest aligned value
+        
         area->y2 = (area->y2 & ~(y_align - 1)) + y_align - 1;
     }
 }
@@ -559,14 +546,14 @@ static lv_disp_t *display_init(LCD *lcd)
     static lv_disp_draw_buf_t disp_buf;
     static lv_disp_drv_t disp_drv;
 
-    // Alloc draw buffers used by LVGL
+    
     auto lcd_width = lcd->getFrameWidth();
     auto lcd_height = lcd->getFrameHeight();
     int buffer_size = 0;
 
     ESP_UTILS_LOGD("Malloc memory for LVGL buffer");
 #if !LVGL_PORT_AVOID_TEAR
-    // Avoid tearing function is disabled
+   
     buffer_size = lcd_width * LVGL_PORT_BUFFER_SIZE_HEIGHT;
     for (int i = 0; (i < LVGL_PORT_BUFFER_NUM) && (i < LVGL_PORT_BUFFER_NUM_MAX); i++) {
         lvgl_buf[i] = heap_caps_malloc(buffer_size * sizeof(lv_color_t), LVGL_PORT_BUFFER_MALLOC_CAPS);
@@ -574,12 +561,12 @@ static lv_disp_t *display_init(LCD *lcd)
         ESP_UTILS_LOGD("Buffer[%d] address: %p, size: %d", i, lvgl_buf[i], buffer_size * sizeof(lv_color_t));
     }
 #else
-    // To avoid the tearing effect, we should use at least two frame buffers: one for LVGL rendering and another for LCD refresh
+    
     buffer_size = lcd_width * lcd_height;
 #if (LVGL_PORT_DISP_BUFFER_NUM >= 3) && (LVGL_PORT_ROTATION_DEGREE == 0) && LVGL_PORT_FULL_REFRESH
 
-    // With the usage of three buffers and full-refresh, we always have one buffer available for rendering,
-    // eliminating the need to wait for the LCD's sync signal
+
+    
     lvgl_port_lcd_last_buf = lcd->getFrameBufferByIndex(0);
     lvgl_buf[0] = lcd->getFrameBufferByIndex(1);
     lvgl_buf[1] = lcd->getFrameBufferByIndex(2);
@@ -597,9 +584,9 @@ static lv_disp_t *display_init(LCD *lcd)
     }
 
 #endif
-#endif /* LVGL_PORT_AVOID_TEAR */
+#endif 
 
-    // initialize LVGL draw buffers
+    
     lv_disp_draw_buf_init(&disp_buf, lvgl_buf[0], lvgl_buf[1], buffer_size);
 
     ESP_UTILS_LOGD("Register display driver to LVGL");
@@ -618,7 +605,7 @@ static lv_disp_t *display_init(LCD *lcd)
 #elif LVGL_PORT_DIRECT_MODE
     disp_drv.direct_mode = 1;
 #endif
-#else                       // Only available when the tearing effect is disabled
+#else                       
     if (lcd->getBasicAttributes().basic_bus_spec.isFunctionValid(LCD::BasicBusSpecification::FUNC_SWAP_XY) &&
             lcd->getBasicAttributes().basic_bus_spec.isFunctionValid(LCD::BasicBusSpecification::FUNC_MIRROR_X) &&
             lcd->getBasicAttributes().basic_bus_spec.isFunctionValid(LCD::BasicBusSpecification::FUNC_MIRROR_Y)) {
@@ -626,10 +613,10 @@ static lv_disp_t *display_init(LCD *lcd)
     } else {
         disp_drv.sw_rotate = 1;
     }
-#endif /* LVGL_PORT_AVOID_TEAR */
+#endif 
     disp_drv.draw_buf = &disp_buf;
     disp_drv.user_data = (void *)lcd;
-    // Only available when the coordinate alignment is enabled
+    
     if ((lcd->getBasicAttributes().basic_bus_spec.x_coord_align > 1) ||
             (lcd->getBasicAttributes().basic_bus_spec.y_coord_align > 1)) {
         disp_drv.rounder_cb = rounder_callback;
@@ -643,7 +630,7 @@ static void touchpad_read(lv_indev_drv_t *indev_drv, lv_indev_data_t *data)
     Touch *tp = (Touch *)indev_drv->user_data;
     TouchPoint point;
 
-    /* Read data from touch controller */
+    
     int read_touch_result = tp->readPoints(&point, 1, 0);
     if (read_touch_result > 0) {
         data->point.x = point.x;
@@ -673,13 +660,13 @@ static lv_indev_t *indev_init(Touch *tp)
 #if !LV_TICK_CUSTOM
 static void tick_increment(void *arg)
 {
-    /* Tell LVGL how many milliseconds have elapsed */
+    
     lv_tick_inc(LVGL_PORT_TICK_PERIOD_MS);
 }
 
 static bool tick_init(void)
 {
-    // Tick interface for LVGL (using esp_timer to generate 2ms periodic event)
+    
     const esp_timer_create_args_t lvgl_tick_timer_args = {
         .callback = &tick_increment,
         .name = "LVGL tick"
@@ -761,10 +748,10 @@ bool lvgl_port_init(LCD *lcd, Touch *tp)
     ESP_UTILS_LOGI("Initializing LVGL display driver");
     disp = display_init(lcd);
     ESP_UTILS_CHECK_NULL_RETURN(disp, false, "Initialize LVGL display driver failed");
-    // Record the initial rotation of the display
+    
     lv_disp_set_rotation(disp, LV_DISP_ROT_NONE);
 
-    // For non-RGB LCD, need to notify LVGL that the buffer is ready when the refresh is finished
+    
     if (bus_type != ESP_PANEL_BUS_TYPE_RGB) {
         ESP_UTILS_LOGD("Attach refresh finish callback to LCD");
         lcd->attachDrawBitmapFinishCallback(onDrawBitmapFinishCallback, (void *)disp->driver);
