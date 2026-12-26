@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#include <stdint.h> 
+#include <stdint.h>
 #include <esp_display_panel.hpp>
 #include <lvgl.h>
 #include "lvgl_v8_port.h"
