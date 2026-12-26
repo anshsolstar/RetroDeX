@@ -128,7 +128,7 @@ void create_home_screen() {
         lv_obj_align(rarity, LV_ALIGN_BOTTOM_LEFT, 8, -8);
     }
 
-    // Expandable menu panel, initially outside the right screen edge
+    
     menu_panel = lv_obj_create(screen);
     lv_obj_set_size(menu_panel, 220, 260);
     lv_obj_set_pos(menu_panel, 480, 510);
@@ -149,7 +149,7 @@ void create_home_screen() {
     add_menu_option(menu_panel, "EXCHANGE", 108, "EXCHANGE");
     add_menu_option(menu_panel, "VIDEO PLAY", 168, "VIDEO PLAY");
 
-    // Always-visible bottom-right menu handle
+    
     lv_obj_t *handle = lv_btn_create(screen);
     lv_obj_set_size(handle, 65, 65);
     lv_obj_set_pos(handle, 415, 720);
